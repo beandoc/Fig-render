@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +12,7 @@
             --card: #1e293b;
             --text: #f8fafc;
         }
+
         body {
             font-family: 'Inter', system-ui, sans-serif;
             background: var(--bg);
@@ -21,6 +23,7 @@
             align-items: center;
             padding: 2rem;
         }
+
         .container {
             max-width: 800px;
             width: 100%;
@@ -29,10 +32,25 @@
             border-radius: 1rem;
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
         }
-        h1 { margin-bottom: 1.5rem; text-align: center; }
-        .input-group { margin-bottom: 1rem; }
-        label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
-        textarea, input, select {
+
+        h1 {
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        textarea,
+        input,
+        select {
             width: 100%;
             padding: 0.75rem;
             border-radius: 0.5rem;
@@ -41,6 +59,7 @@
             color: white;
             box-sizing: border-box;
         }
+
         button {
             width: 100%;
             padding: 1rem;
@@ -52,10 +71,21 @@
             cursor: pointer;
             transition: opacity 0.2s;
         }
-        button:hover { opacity: 0.9; }
-        #result { margin-top: 2rem; padding: 1rem; background: #0f172a; border-radius: 0.5rem; display: none; }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        #result {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: #0f172a;
+            border-radius: 0.5rem;
+            display: none;
+        }
     </style>
 </head>
+
 <body>
     <div class="container">
         <h1>AutoFigure UI</h1>
@@ -65,7 +95,8 @@
         </div>
         <div class="input-group">
             <label>Figure Description</label>
-            <textarea id="description" rows="4" placeholder="e.g., A flowchart showing transformer training pipeline"></textarea>
+            <textarea id="description" rows="4"
+                placeholder="e.g., A flowchart showing transformer training pipeline"></textarea>
         </div>
         <div class="input-group">
             <label>Topic</label>
@@ -77,7 +108,7 @@
             </select>
         </div>
         <button onclick="generate()">Generate Figure</button>
-        
+
         <div id="result">
             <h3>Result (Score: <span id="score"></span>/10)</h3>
             <div id="svgContainer"></div>
@@ -89,22 +120,22 @@
             const btn = document.querySelector('button');
             const resultDiv = document.getElementById('result');
             const svgContainer = document.getElementById('svgContainer');
-            
+
             btn.disabled = true;
             btn.innerText = 'Generating...';
-            
+
             const formData = new FormData();
             formData.append('description', document.getElementById('description').value);
             formData.append('api_key', document.getElementById('apiKey').value);
             formData.append('topic', document.getElementById('topic').value);
 
             try {
-                const response = await fetch('/generate', {
+                const response = await fetch('/api/generate', {
                     method: 'POST',
                     body: formData
                 });
                 const data = await response.json();
-                
+
                 if (data.success) {
                     resultDiv.style.display = 'block';
                     document.getElementById('score').innerText = data.score;
@@ -120,4 +151,5 @@
         }
     </script>
 </body>
+
 </html>
