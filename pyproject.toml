@@ -1,0 +1,20 @@
+[project]
+name = "autofigure"
+version = "0.1.0"
+description = "AutoFigure employs a Review-Refine loop to ensure high accuracy and aesthetic quality."
+dependencies = [
+    "playwright",
+    "openai",
+    "pydantic",
+    "python-dotenv",
+    "PyMuPDF",
+    "flask",
+    "datasets",
+]
+
+[project.scripts]
+autofigure = "autofigure.cli:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
